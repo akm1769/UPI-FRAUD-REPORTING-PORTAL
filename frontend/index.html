@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PayRakshak — UPI Fraud Reporting Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+          <path d="M16 2 27 7v8c0 8.3-5 14.3-11 15C10 29.3 5 23.3 5 15V7z" fill="#1E4FDE"/>
+          <path d="M13 16.5l2.3 2.3L20 13.5" stroke="#F6F7FB" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <div class="brand__text">
+        <span class="brand__name">PayRakshak</span>
+        <span class="brand__tag">UPI Fraud Reporting Portal</span>
+      </div>
+    </div>
+    <nav class="topnav" aria-label="Primary">
+      <button class="topnav__link is-active" data-view="home" type="button">Overview</button>
+      <button class="topnav__link" data-view="report" type="button">File a Report</button>
+      <button class="topnav__link" data-view="browse" type="button">Browse Cases</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ OVERVIEW / HERO ============ -->
+  <section class="view" id="view-home" data-view-panel>
+    <div class="hero">
+      <div class="hero__copy">
+        <p class="eyebrow">A digital payments safety desk for every UPI user</p>
+        <h1>Report it. Track it.<br>Stop it from spreading.</h1>
+        <p class="hero__lede">
+          Fake payment links, "customer care" calls asking for OTPs, QR codes that take money instead
+          of giving it — file the incident here in under two minutes, and follow the case until it's closed.
+        </p>
+        <div class="hero__actions">
+          <button class="btn btn--primary" data-view="report" type="button">File a report</button>
+          <button class="btn btn--ghost" data-view="browse" type="button">View all cases</button>
+        </div>
+      </div>
+
+      <div class="case-stat-board" aria-label="Live case statistics">
+        <div class="case-stat-board__row">
+          <div class="stat-tile">
+            <span class="stat-tile__value" id="stat-total">–</span>
+            <span class="stat-tile__label">Total cases filed</span>
+          </div>
+          <div class="stat-tile stat-tile--amber">
+            <span class="stat-tile__value" id="stat-pending">–</span>
+            <span class="stat-tile__label">Pending review</span>
+          </div>
+        </div>
+        <div class="case-stat-board__row">
+          <div class="stat-tile stat-tile--blue">
+            <span class="stat-tile__value" id="stat-review">–</span>
+            <span class="stat-tile__label">Under review</span>
+          </div>
+          <div class="stat-tile stat-tile--green">
+            <span class="stat-tile__value" id="stat-resolved">–</span>
+            <span class="stat-tile__label">Resolved</span>
+          </div>
+        </div>
+        <p class="case-stat-board__caption">CASE REGISTRY — live snapshot</p>
+      </div>
+    </div>
+
+    <div class="how-it-works">
+      <div class="how-card">
+        <span class="how-card__id">CASE&nbsp;INTAKE</span>
+        <h3>Describe the incident</h3>
+        <p>Tell us who was involved, the UPI ID or transaction reference, and what happened. Every field is checked before it's filed.</p>
+      </div>
+      <div class="how-card">
+        <span class="how-card__id">CASE&nbsp;TRACKING</span>
+        <h3>Get a case status</h3>
+        <p>Every report is tagged Pending, Under Review, Resolved or Rejected — and you can search or filter the registry at any time.</p>
+      </div>
+      <div class="how-card">
+        <span class="how-card__id">CASE&nbsp;UPKEEP</span>
+        <h3>Correct or close it</h3>
+        <p>Made a typo or the issue got sorted directly with your bank? Edit the details or update the case yourself.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REPORT FORM ============ -->
+  <section class="view" id="view-report" data-view-panel hidden>
+    <div class="panel-head">
+      <p class="eyebrow">New case</p>
+      <h2>File a fraud report</h2>
+      <p class="panel-lede">Fields marked <span class="req">*</span> are required. Give as much detail as you can — it helps the case move faster.</p>
+    </div>
+
+    <form id="report-form" class="report-form" novalidate>
+      <div class="field-grid">
+
+        <div class="field">
+          <label for="reporterName">Your full name <span class="req">*</span></label>
+          <input type="text" id="reporterName" name="reporterName" placeholder="e.g. Ananya Sharma" autocomplete="name">
+          <span class="field-error" data-error-for="reporterName"></span>
+        </div>
+
+        <div class="field">
+          <label for="contactNumber">Mobile number <span class="req">*</span></label>
+          <input type="tel" id="contactNumber" name="contactNumber" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" maxlength="10">
+          <span class="field-error" data-error-for="contactNumber"></span>
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span class="hint">(optional)</span></label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+          <span class="field-error" data-error-for="email"></span>
+        </div>
+
+        <div class="field">
+          <label for="incidentDate">Date of incident <span class="req">*</span></label>
+          <input type="date" id="incidentDate" name="incidentDate">
+          <span class="field-error" data-error-for="incidentDate"></span>
+        </div>
+
+        <div class="field">
+          <label for="incidentType">Type of incident <span class="req">*</span></label>
+          <select id="incidentType" name="incidentType">
+            <option value="" disabled selected>Select a category</option>
+          </select>
+          <span class="field-error" data-error-for="incidentType"></span>
+        </div>
+
+        <div class="field">
+          <label for="amount">Amount involved (₹) <span class="req">*</span></label>
+          <input type="number" id="amount" name="amount" placeholder="0" min="1" step="1">
+          <span class="field-error" data-error-for="amount"></span>
+        </div>
+
+        <div class="field">
+          <label for="transactionRef">UPI transaction reference <span class="hint">(if available)</span></label>
+          <input type="text" id="transactionRef" name="transactionRef" placeholder="e.g. UPI2026081012345">
+          <span class="field-error" data-error-for="transactionRef"></span>
+        </div>
+
+        <div class="field">
+          <label for="scammerUpiId">Suspicious UPI ID / number <span class="hint">(if known)</span></label>
+          <input type="text" id="scammerUpiId" name="scammerUpiId" placeholder="e.g. name@okaxis or phone number">
+          <span class="field-error" data-error-for="scammerUpiId"></span>
+        </div>
+
+        <div class="field field--full">
+          <label for="description">What happened? <span class="req">*</span></label>
+          <textarea id="description" name="description" rows="5" placeholder="Describe the sequence of events — how you were contacted, what you were asked to do, and what happened to the money."></textarea>
+          <span class="field-error" data-error-for="description"></span>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn--primary">Submit report</button>
+        <button type="reset" class="btn btn--ghost" id="reset-form-btn">Clear form</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ BROWSE / LIST ============ -->
+  <section class="view" id="view-browse" data-view-panel hidden>
+    <div class="panel-head">
+      <p class="eyebrow">Case registry</p>
+      <h2>Browse reported cases</h2>
+      <p class="panel-lede">Search by name, UPI ID or transaction reference, or filter by status and category.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#6B7280" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="#6B7280" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" id="search-input" placeholder="Search name, UPI ID, or transaction ref…" aria-label="Search cases">
+      </div>
+      <select id="filter-status" aria-label="Filter by status">
+        <option value="">All statuses</option>
+      </select>
+      <select id="filter-type" aria-label="Filter by incident type">
+        <option value="">All categories</option>
+      </select>
+      <button class="btn btn--ghost btn--small" id="refresh-btn" type="button">Refresh</button>
+    </div>
+
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+
+    <div class="case-grid" id="case-grid" aria-live="polite">
+      <!-- Report cards injected by JS -->
+    </div>
+
+    <div class="empty-state" id="empty-state" hidden>
+      <h3>No cases match yet</h3>
+      <p>Try a different search term or clear your filters.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ DETAILS / EDIT MODAL ============ -->
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal__close" id="modal-close" type="button" aria-label="Close">✕</button>
+    <div id="modal-body"><!-- filled by JS --></div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+<footer class="site-footer">
+  <p>PayRakshak is a student-built case study for reporting UPI payment fraud. Do not enter real personal or bank details.</p>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
